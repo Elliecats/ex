@@ -14,7 +14,6 @@ Drive chassis (
   {2, 5}
 
   // Right Chassis Ports (negative port will reverse it!)
-  //   the first port is the sensored port (when trackers are not used!)
   ,{-3, -4}
 
   // IMU Port
@@ -29,6 +28,7 @@ Drive chassis (
   ,200
 
   // External Gear Ratio (MUST BE DECIMAL)
+  //    or gear ratio of tracking wheel
   // eg. if your drive is 84:36 where the 36t is powered, your RATIO would be 2.333.
   // eg. if your drive is 36:60 where the 60t is powered, your RATIO would be 0.6.
   ,1
@@ -142,8 +142,9 @@ void autonomous() {
 
 /**
  * Runs the operator control code. This function will be started in its own task
- * with the default priority and stack size whenever the robot is enabled in the
- * operator control mode.
+ * with the default priority and stack size whenever the robot is enabled via
+ * the Field Management System or the VEX Competition Switch in the operator
+ * control mode.
  *
  * If no competition control is connected, this function will run immediately
  * following initialize().
