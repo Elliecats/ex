@@ -9,8 +9,8 @@
 
 const int DRIVE_SPEED = 110; // This is 110/127 (around 87% of max speed).  We don't suggest making this 127.
                              // If this is 127 and the robot tries to heading correct, it's only correcting by
-                             // making one side slower.  When this is 87%, it's correcting by making one side
-                             // faster and one side slower, giving better heading correction.
+                             // making one side slower.  When this is 87%, the robot will go faster and one side
+                             // slower, giving better heading correction.
 const int TURN_SPEED  = 90;
 const int SWING_SPEED = 90;
 
@@ -72,7 +72,7 @@ void modified_exit_condition() {
 ///
 void drive_example() {
   // The first parameter is target inches
-  // The second parameter is max speed the robot will drive at
+  // The second parameter is max speed of the drive
   // The third parameter is a boolean (true or false) for enabling/disabling a slew at the start of drive motions
   // for slew, only enable it when the drive distance is greater then the slew distance + a few inches
 
@@ -94,7 +94,7 @@ void drive_example() {
 ///
 void turn_example() {
   // The first parameter is target degrees
-  // The second parameter is max speed the robot will drive at
+  // The second parameter is max speed of the drive
 
 
   chassis.set_turn_pid(90, TURN_SPEED);
@@ -228,8 +228,8 @@ void tug (int attempts) {
   }
 }
 
-// If there is no interference, robot will drive forward and turn 90 degrees. 
-// If interfered, robot will drive forward and then attempt to drive backwards. 
+// If there is no interference, robot will drive forward and turn 90 degrees.
+// If interfered, robot will drive forward and then attempt to drive backwards.
 void interfered_example() {
  chassis.set_drive_pid(24, DRIVE_SPEED, true);
  chassis.wait_drive();
@@ -243,8 +243,24 @@ void interfered_example() {
  chassis.wait_drive();
 }
 
+// Drives forward at a fixed power for one second without using the PID drive helpers.
+void forward_no_pid() {
+  constexpr int power = 80;
+  constexpr int duration_ms = 1000;
 
+  for (auto& motor : chassis.left_motors) {
+    motor.move(power);
+  }
+  for (auto& motor : chassis.right_motors) {
+    motor.move(power);
+  }
 
-// . . .
-// Make your own autonomous functions here!
-// . . .
+  pros::delay(duration_ms);
+
+  for (auto& motor : chassis.left_motors) {
+    motor.move(0);
+  }
+  for (auto& motor : chassis.right_motors) {
+    motor.move(0);
+  }
+}
